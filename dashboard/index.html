@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NetSniff Dashboard</title>
+
+    <link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>NetSniff</h1>
+            <p>Network Security Monitoring System</p>
+        </header>
+
+        <section class="status-grid">
+
+            <div class="status-card">
+                <h3>Sensor</h3>
+                <p class="online">ONLINE</p>
+            </div>
+
+            <div class="status-card">
+                <h3>Security Events</h3>
+                <p id="event-count">0</p>
+            </div>
+
+            <div class="status-card">
+                <h3>Latest Severity</h3>
+                <p id="latest-severity">None</p>
+            </div>
+
+        </section>
+
+
+        <section class="alerts-section">
+
+            <h2>Recent Security Alerts</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Severity</th>
+                        <th>Event</th>
+                        <th>Source</th>
+                        <th>Destination</th>
+                        <th>Protocol</th>
+                    </tr>
+                </thead>
+
+                <tbody id="events-table">
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </div>
+
+    <script src="/dashboard/script.js"></script>
+
+</body>
+</html>

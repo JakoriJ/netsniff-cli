@@ -1,0 +1,650 @@
+.traffic-page {
+  min-height: 100%;
+  padding: 4px 0 40px;
+  color: #e7eef7;
+}
+
+.traffic-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.traffic-eyebrow {
+  margin-bottom: 8px;
+  color: #5ad7c5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.traffic-heading h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.traffic-heading p {
+  max-width: 700px;
+  margin: 8px 0 0;
+  color: #8292a6;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.traffic-sensor-state {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 190px;
+  padding: 11px 14px;
+  border: 1px solid #233247;
+  background: #0c1623;
+}
+
+.traffic-sensor-state strong,
+.traffic-sensor-state span {
+  display: block;
+}
+
+.traffic-sensor-state strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.traffic-sensor-state span {
+  margin-top: 2px;
+  color: #65768a;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+}
+
+.traffic-status-light {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #6b7785;
+}
+
+.traffic-sensor-state.online .traffic-status-light {
+  background: #4de2b2;
+  box-shadow: 0 0 14px rgba(77, 226, 178, 0.7);
+}
+
+.traffic-sensor-state.offline .traffic-status-light {
+  background: #f06c6c;
+}
+
+.traffic-error {
+  margin-bottom: 16px;
+  padding: 10px 13px;
+  border: 1px solid rgba(240, 108, 108, 0.35);
+  background: rgba(240, 108, 108, 0.08);
+  color: #f59a9a;
+  font-size: 13px;
+}
+
+.traffic-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.traffic-metric-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-height: 116px;
+  padding: 17px;
+  border: 1px solid #1f2d3e;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18, 31, 47, 0.94),
+      rgba(10, 20, 32, 0.96)
+    );
+}
+
+.traffic-metric-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #2b3a4e;
+  background: #101c2a;
+  color: #5ad7c5;
+}
+
+.traffic-metric-card > div:last-child {
+  min-width: 0;
+}
+
+.traffic-metric-card span {
+  display: block;
+  margin-bottom: 6px;
+  color: #718397;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.traffic-metric-card strong {
+  display: block;
+  overflow: hidden;
+  color: #f1f6fb;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.traffic-metric-card small {
+  display: block;
+  margin-top: 5px;
+  color: #5f7083;
+  font-size: 10px;
+}
+
+.traffic-primary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.7fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.traffic-secondary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.55fr);
+  gap: 14px;
+}
+
+.traffic-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #1f2d3e;
+  background: #0a1420;
+}
+
+.traffic-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #1c2938;
+}
+
+.traffic-panel-heading > div:first-child > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #64778d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.traffic-panel-heading h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 620;
+}
+
+.traffic-panel-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #6d8297;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4de2b2;
+  box-shadow: 0 0 10px rgba(77, 226, 178, 0.8);
+}
+
+.topology-panel {
+  min-height: 520px;
+}
+
+.topology-stage {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 43%,
+      rgba(54, 129, 150, 0.11),
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      #0b1623 0%,
+      #08111b 100%
+    );
+}
+
+.topology-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      rgba(63, 91, 113, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(63, 91, 113, 0.06) 1px,
+      transparent 1px
+    );
+  background-size: 36px 36px;
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      black 25%,
+      black
+    );
+}
+
+.topology-horizon {
+  position: absolute;
+  left: 50%;
+  top: 45px;
+  width: 72%;
+  height: 310px;
+  border: 1px solid rgba(91, 130, 160, 0.08);
+  transform:
+    translateX(-50%)
+    perspective(750px)
+    rotateX(64deg);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(74, 126, 153, 0.08) 0,
+      rgba(74, 126, 153, 0.08) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(74, 126, 153, 0.08) 0,
+      rgba(74, 126, 153, 0.08) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+.topology-plane {
+  position: absolute;
+  inset: 15px 20px 12px;
+}
+
+.topology-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.topology-link {
+  stroke: rgba(84, 141, 164, 0.44);
+  stroke-width: 1.2;
+  stroke-dasharray: 7 7;
+  vector-effect: non-scaling-stroke;
+  animation: packet-flow 8s linear infinite;
+}
+
+.topology-link.core {
+  stroke: rgba(90, 215, 197, 0.75);
+  stroke-width: 1.7;
+}
+
+@keyframes packet-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.topology-node {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transform: translate(-50%, -50%);
+}
+
+.topology-node-shell {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #33516a;
+  background:
+    linear-gradient(
+      145deg,
+      #162b3b,
+      #0b1724
+    );
+  color: #8fb5cb;
+  box-shadow:
+    0 9px 20px rgba(0, 0, 0, 0.34),
+    inset 0 1px rgba(255, 255, 255, 0.03);
+  transform:
+    perspective(300px)
+    rotateX(8deg)
+    rotateY(-9deg);
+}
+
+.sensor-node .topology-node-shell {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(90, 215, 197, 0.55);
+  color: #5ad7c5;
+  box-shadow:
+    0 0 30px rgba(90, 215, 197, 0.14),
+    0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+.gateway-node .topology-node-shell {
+  border-color: rgba(127, 183, 255, 0.5);
+  color: #7fb7ff;
+}
+
+.topology-node-label {
+  min-width: 0;
+  padding: 6px 8px;
+  border-left: 1px solid #26394b;
+  background: rgba(7, 15, 25, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.topology-node-label strong,
+.topology-node-label span {
+  display: block;
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topology-node-label strong {
+  color: #d8e3ee;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.topology-node-label span {
+  margin-top: 3px;
+  color: #5f7487;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+}
+
+.sensor-radar {
+  position: absolute;
+  left: 26px;
+  top: 26px;
+  width: 90px;
+  height: 90px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.sensor-radar span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(90, 215, 197, 0.25);
+  border-radius: 50%;
+  animation: radar-pulse 2.7s ease-out infinite;
+}
+
+.sensor-radar span:last-child {
+  animation-delay: 1.3s;
+}
+
+@keyframes radar-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.topology-corner-data {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 5;
+  text-align: right;
+}
+
+.topology-corner-data span {
+  display: block;
+  color: #566b80;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+}
+
+.topology-corner-data strong {
+  display: block;
+  margin-top: 4px;
+  color: #7f95aa;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+}
+
+.topology-empty {
+  position: absolute;
+  left: 50%;
+  bottom: 25px;
+  color: #637486;
+  font-size: 11px;
+  transform: translateX(-50%);
+}
+
+.topology-footer {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 45px;
+  padding: 0 18px;
+  border-top: 1px solid #1a2837;
+  color: #596c7e;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.topology-footer span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 19px;
+  height: 1px;
+  border-top: 1px dashed #4d7185;
+}
+
+.legend-line.core {
+  border-color: #5ad7c5;
+}
+
+.protocol-panel {
+  min-height: 520px;
+}
+
+.protocol-total {
+  color: #71879c;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.protocol-list {
+  padding: 10px 18px 18px;
+}
+
+.protocol-row {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(42, 57, 72, 0.52);
+}
+
+.protocol-row:last-child {
+  border-bottom: 0;
+}
+
+.protocol-row-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.protocol-row-top > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.protocol-rank {
+  color: #485a6d;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+}
+
+.protocol-row strong {
+  color: #cbd7e2;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.protocol-row-top > span {
+  color: #71869a;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+}
+
+.protocol-track {
+  height: 3px;
+  background: #172534;
+}
+
+.protocol-fill {
+  height: 100%;
+  min-width: 2px;
+  background:
+    linear-gradient(
+      90deg,
+      #347b83,
+      #5ad7c5
+    );
+  box-shadow: 0 0 8px rgba(90, 215, 197, 0.25);
+}
+
+.protocol-empty {
+  padding: 30px 0;
+  color: #637589;
+  font-size: 12px;
+}
+
+.traffic-chart-panel,
+.wire-panel {
+  min-height: 310px;
+}
+
+.chart-unit {
+  color: #657b90;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+}
+
+.traffic-history-chart {
+  width: 100%;
+  height: 245px;
+  padding: 16px 14px 10px 4px;
+}
+
+.wire-status-list {
+  padding: 8px 18px 18px;
+}
+
+.wire-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 37px;
+  border-bottom: 1px solid #1b2938;
+}
+
+.wire-status-row:last-child {
+  border-bottom: 0;
+}
+
+.wire-status-row span {
+  color: #65788b;
+  font-size: 10px;
+}
+
+.wire-status-row strong {
+  color: #c9d6e1;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.wire-status-row .wire-passive {
+  color: #5ad7c5;
+}
+
+@media (max-width: 1180px) {
+  .traffic-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .traffic-primary-grid,
+  .traffic-secondary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .traffic-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .traffic-metric-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topology-node-label {
+    display: none;
+  }
+
+  .topology-stage {
+    height: 360px;
+  }
+}
